@@ -2,6 +2,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 
 const { PORT } = require('./config/server-config');
+const { sendBasicEmail } = require('./services/email-service');
 
 const setupAndStartServer = () => {
 
@@ -11,6 +12,13 @@ const setupAndStartServer = () => {
 
   app.listen(PORT, () => {
     console.log(`Reminder Service is running on port ${PORT}`);
+
+    sendBasicEmail(
+      'support@admin.com',
+      'agentans9899@gmail.com',
+      'This is a test email from Reminder Service',
+      'Hello, this is a test email sent from the Reminder Service to verify that the email sending functionality is working correctly.'
+    )
   })
 }
 
