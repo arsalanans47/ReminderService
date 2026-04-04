@@ -3,8 +3,9 @@ const bodyParser = require('body-parser');
 
 const { PORT } = require('./config/server-config');
 // const { sendBasicEmail } = require('./services/email-service');
+const TicketController = require('./controllers/ticket-controller');
 
-const cron = require('node-cron');
+const jobs = require('./utils/job');
 
 const setupAndStartServer = () => {
 
@@ -12,8 +13,11 @@ const setupAndStartServer = () => {
   app.use(bodyParser.json());
   app.use(bodyParser.urlencoded({ extended: true }));
 
+  app.post('/api/v1/tickets', TicketController.create);
+
   app.listen(PORT, () => {
     console.log(`Reminder Service is running on port ${PORT}`);
+    jobs();
 
     // sendBasicEmail(
     //   'support@admin.com',
@@ -22,9 +26,9 @@ const setupAndStartServer = () => {
     //   'Hello, this is a test email sent from the Reminder Service to verify that the email sending functionality is working correctly.'
     // )
 
-    cron.schedule('* * * * *', () => {
-      console.log('running a task every minute');
-    });
+    // cron.schedule('* * * * *', () => {
+    //   console.log('running a task every minute');
+    // });
   })
 }
 
