@@ -1,5 +1,5 @@
-const { NotificationTicket } = require('../models/index');
-const { Op } = require('sequelize');
+const { NotificationTicket } = require("../models/index");
+const { Op } = require("sequelize");
 
 class TicketRepository {
   async getAll() {
@@ -20,27 +20,26 @@ class TicketRepository {
     }
   }
 
-  async get(filter){
+  async get(filter) {
     try {
       const ticket = await NotificationTicket.findAll({
         where: {
           status: filter.status,
           notificationTime: {
-            [Op.lte]: new Date()
-          }
-        }
+            [Op.lte]: new Date(),
+          },
+        },
       });
       return ticket;
     } catch (error) {
-      throw error
+      throw error;
     }
-  } 
+  }
 
   async update(id, data) {
     try {
       const tickets = await NotificationTicket.findByPk(id);
-      if(data.status)
-        tickets.status = data.status;
+      if (data.status) tickets.status = data.status;
       await tickets.save();
       return tickets;
     } catch (error) {

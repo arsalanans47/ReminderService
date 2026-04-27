@@ -1,4 +1,4 @@
-const TicketService = require('../services/email-service');
+const TicketService = require("../services/email-service");
 
 const create = async (req, res) => {
   try {
@@ -6,19 +6,19 @@ const create = async (req, res) => {
     return res.status(201).json({
       data: response,
       success: true,
-      message: 'successfully registered an email reminder',
-      err: {}
-    })
+      message: "successfully registered an email reminder",
+      err: {},
+    });
   } catch (error) {
     return res.status(500).json({
       data: {},
       success: false,
-      message: 'unable to register an email reminder',
-      err: error
-    })
+      message: "unable to register an email reminder",
+      err: error,
+    });
   }
-}
+};
 
 module.exports = {
-  create
-}
+  create,
+};
